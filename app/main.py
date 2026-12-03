@@ -32,10 +32,12 @@ def get_region_profile(bundle):
 
 def bloom():
     bundle = load_model()
+
     if bundle is None:
         return
 
     region, profile = get_region_profile(bundle)
+
     if profile is None:
         return
 
@@ -57,6 +59,7 @@ def bloom():
 
     # 다음 개화 시즌 연도 기준 날짜 변환
     target_year = date.today().year + 1
+
     predicted_date = date(
         target_year, 1, 1
     ) + timedelta(days=day - 1)
@@ -67,6 +70,7 @@ def bloom():
     print("연중 예상 개화일:", day, "일")
 
     print("\n[자동 적용된 과거 기상 특성]")
+
     for key, value in profile.items():
         print(f"{key}: {value}")
 
@@ -139,10 +143,12 @@ def environment():
 
     print("\n===== 지역 기상환경 참고 분석 =====")
     print("지역:", region)
-    print("분석 기간:",
-          start_date.strftime("%Y-%m-%d"),
-          "~",
-          latest_date.strftime("%Y-%m-%d"))
+    print(
+        "분석 기간:",
+        start_date.strftime("%Y-%m-%d"),
+        "~",
+        latest_date.strftime("%Y-%m-%d")
+    )
     print("관측 자료:", len(recent), "일")
 
     if len(recent) < 20:
@@ -190,12 +196,33 @@ def environment():
     print("실시간 날씨나 양봉 적합성을 확정하는 전문 판정은 아닙니다.")
 
 
+def route_recommendation():
+    print("\n===== 이동양봉 후보 지역 지도 추천 =====")
+    print("지역별 아까시나무 개화 예상일을 계산하고 있습니다.")
+
+    try:
+        # 같은 app 폴더의 지도 기능 불러오기
+        from route_map import recommend_and_plot
+
+        recommend_and_plot()
+
+    except ImportError as e:
+        print("\n지도 기능을 불러오지 못했습니다.")
+        print("필요한 라이브러리 설치 여부를 확인하세요.")
+        print("설치 명령어: pip install matplotlib geopandas")
+        print("오류 내용:", e)
+
+    except Exception as e:
+        print("\n지도 추천 기능 실행 중 오류가 발생했습니다.")
+        print("오류 내용:", e)
+
+
 def main():
     while True:
         print("\n===== 스마트 이동양봉 가이드 =====")
         print("1. 아까시나무 개화일 예측")
         print("2. 기상환경 참고 분석")
-        print("3. 이동 경로 기능 안내")
+        print("3. 이동양봉 후보 지역 지도 추천")
         print("0. 종료")
 
         choice = input("선택: ").strip()
@@ -207,8 +234,7 @@ def main():
             environment()
 
         elif choice == "3":
-            print("\n지역별 개화 예측 결과를 활용한 이동 경로 기능입니다.")
-            print("현재 이동 경로 기능은 다음 개발 단계에서 구현할 예정입니다.")
+            route_recommendation()
 
         elif choice == "0":
             print("프로그램을 종료합니다.")

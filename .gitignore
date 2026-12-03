@@ -9,3 +9,4 @@ data/processed/*
 config/stations_test.csv
 config/stations_no_data_test.csv
 data/raw/weather*.csv
+.DS_Store
