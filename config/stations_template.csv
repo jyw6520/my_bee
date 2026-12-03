@@ -1,0 +1,3 @@
+region,station_id
+# region은 flowering.csv의 지역명과 동일하게 작성
+# station_id는 공식 ASOS 관측소 번호
