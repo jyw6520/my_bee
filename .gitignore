@@ -10,3 +10,5 @@ config/stations_test.csv
 config/stations_no_data_test.csv
 data/raw/weather*.csv
 .DS_Store
+maps/recommendation_map.png
+model/test_station_api.py
